@@ -18,9 +18,10 @@ the shared `routing` Docker network.
 
 | Host | Path | Upstream |
 |---|---|---|
-| `apexvoid.net` / `fate.apexvoid.net` / `void-occult.localhost` | `/` | `apexvoid-occult-frontend:80` |
-| `apexvoid.net` / `fate.apexvoid.net` / `void-occult.localhost` | `/api/*` | `apexvoid-occult-backend:8000` |
-| `apexvoid.net` / `fate.apexvoid.net` / `void-occult.localhost` | `/health` | `apexvoid-occult-backend:8000` |
+| `apexvoid.net` | `/` | none: `404` (bare domain serves nothing; kept on the certificate) |
+| `fate.apexvoid.net` / `void-occult.localhost` | `/` | `apexvoid-occult-frontend:80` |
+| `fate.apexvoid.net` / `void-occult.localhost` | `/api/*` | `apexvoid-occult-backend:8000` |
+| `fate.apexvoid.net` / `void-occult.localhost` | `/health` | `apexvoid-occult-backend:8000` |
 | `trading.apexvoid.net` | `/` | `apexvoid-trading-frontend:80` |
 | `ledger.apexvoid.net` | `/` | `apexvoid-ledger-frontend:80` |
 | `ledger.apexvoid.net` | `/api/*` | `apexvoid-ledger-backend:4000` |
@@ -55,7 +56,7 @@ docker compose -f ../../apexvoid-trading-bot/docker-compose.yml up -d --build
 `deployment-template/docker-compose.yml.j2` is rendered by Ansible on
 deploy, not run directly) — see that repo's README for local dev.
 
-Open <https://apexvoid.net> from the internet or
+Open <https://fate.apexvoid.net> from the internet or
 <http://void-occult.localhost> on the host. The `.localhost` suffix resolves
 locally in modern browsers without editing `/etc/hosts`.
 
