@@ -23,10 +23,34 @@ server {
   }
 }
 
+# The bare apex domain serves nothing. It stays on the certificate (it is the
+# cert's primary name), so it still answers ACME challenges and the health probe.
 server {
   include /etc/nginx/includes/request-protection.conf;
   listen 80;
-  server_name ${VOID_OCCULT_HOST} ${FATE_HOST} ${VOID_OCCULT_LOCAL_HOST};
+  server_name ${VOID_OCCULT_HOST};
+
+  location ^~ /.well-known/acme-challenge/ {
+    root /var/www/certbot;
+    default_type text/plain;
+    try_files $uri =404;
+  }
+
+  location = /_routing/health {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  location / {
+    return 404;
+  }
+}
+
+server {
+  include /etc/nginx/includes/request-protection.conf;
+  listen 80;
+  server_name ${FATE_HOST} ${VOID_OCCULT_LOCAL_HOST};
 
   location ^~ /.well-known/acme-challenge/ {
     root /var/www/certbot;
